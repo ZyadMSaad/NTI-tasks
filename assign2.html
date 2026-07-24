@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Bakery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">🥐</span>
+      <span>Bakery</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#offer">Our Offer</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+<style>
+    /* ---------- Tokens ---------- */
+:root{
+  --crust: #3E2A1E;      /* deep bread crust brown */
+  --crust-soft: #5A3E2B;
+  --dough: #FAF3E9;       /* soft flour cream */
+  --dough-dim: #F1E4D3;
+  --gold: #C1791A;        /* toasted crust gold */
+  --gold-deep: #9C5F13;
+  --ink: #2C2018;
+  --ink-soft: #6E5D4E;
+  --white: #FFFFFF;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Karla", sans-serif;
+
+  --wrap: 1160px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.6;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; margin:0; padding:0; }
+
+.wrap{
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  position: sticky;
+  top:0;
+  z-index: 50;
+  background: rgba(250,243,233,0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(62,42,30,0.08);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 18px 32px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--crust);
+}
+.logo-icon{ font-size: 1.4rem; }
+.main-nav{
+  display:flex;
+  gap: 34px;
+}
+.main-nav a{
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+}
+.main-nav a:hover,
+.main-nav a.active{
+  color: var(--crust);
+  border-color: var(--gold);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position: relative;
+  min-height: 78vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    linear-gradient(180deg, rgba(44,32,24,0.55), rgba(44,32,24,0.72)),
+    url("https://images.unsplash.com/photo-1587241321921-91a834d6d191?w=1600&q=80") center/cover no-repeat;
+  color: var(--dough);
+  overflow:hidden;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding: 40px 20px;
+  max-width: 640px;
+}
+.eyebrow{
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.78rem;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.hero h1{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  margin: 0 0 18px;
+  line-height: 1.05;
+}
+.hero-sub{
+  font-size: 1.05rem;
+  color: rgba(250,243,233,0.85);
+  max-width: 480px;
+  margin: 0 auto 32px;
+}
+.hero-buttons{
+  display:flex;
+  gap: 16px;
+  justify-content:center;
+  flex-wrap: wrap;
+}
+.btn{
+  padding: 13px 30px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: transform .18s ease, background .18s ease, color .18s ease;
+  display: inline-block;
+}
+.btn-solid{
+  background: var(--gold);
+  color: var(--crust);
+}
+.btn-solid:hover{ background: var(--dough); transform: translateY(-2px); }
+.btn-outline{
+  border: 1.5px solid var(--dough);
+  color: var(--dough);
+}
+.btn-outline:hover{
+  background: var(--dough);
+  color: var(--crust);
+  transform: translateY(-2px);
+}
+.scroll-cue{
+  position:absolute;
+  bottom: 28px;
+  left:50%;
+  transform: translateX(-50%);
+  color: var(--dough);
+  opacity: .7;
+  font-size: 1.2rem;
+  animation: bob 2.2s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes bob{
+  0%,100%{ transform: translate(-50%,0); }
+  50%{ transform: translate(-50%,8px); }
+}
+
+/* ---------- Sections general ---------- */
+.section{ padding: 96px 0; }
+.location-section{ background: var(--dough-dim); }
+.kicker{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.7rem;
+  color: var(--gold-deep);
+  margin: 0 0 18px;
+}
+.kicker.centered{ text-align:center; }
+.body-text{
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  margin: 0 0 16px;
+  max-width: 46ch;
+}
+.small-label{ font-weight: 700; color: var(--crust); }
+
+.split{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items:center;
+}
+.split.reverse .split-text{ order:2; }
+.split.reverse .split-image{ order:1; }
+.split-image img{
+  width:100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 22px 40px -18px rgba(44,32,24,0.35);
+}
+
+.check-list li{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(62,42,30,0.08);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.check-list li:last-child{ border-bottom:none; }
+.check-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width: 22px; height:22px;
+  border-radius:50%;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 0.7rem;
+  flex-shrink:0;
+}
+
+/* ---------- Baking grid ---------- */
+.section-heading{ text-align:center; margin-bottom: 52px; }
+.section-lede{
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 auto;
+}
+.baking-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+.baking-card{
+  text-align:center;
+}
+.baking-card img{
+  width:100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.baking-card h3{
+  font-family: var(--font-display);
+  color: var(--crust);
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+}
+.baking-card p{
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* ---------- Contact ---------- */
+.contact-section .split-text h2{
+  font-family: var(--font-display);
+  color: var(--crust);
+  font-size: 1.9rem;
+  margin: 0 0 18px;
+}
+.contact-list li{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.contact-icon{ font-size: 1rem; }
+.map-placeholder{
+  height: 320px;
+  border-radius: 4px;
+  overflow:hidden;
+  box-shadow: 0 22px 40px -18px rgba(44,32,24,0.35);
+}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background: var(--crust);
+  color: rgba(250,243,233,0.75);
+  padding-top: 72px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(250,243,233,0.12);
+}
+.footer-col h4{
+  color: var(--dough);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 0 0 18px;
+}
+.footer-col p{
+  font-size: 0.88rem;
+  margin: 0 0 12px;
+  color: rgba(250,243,233,0.65);
+}
+.footer-col ul li{
+  font-size: 0.88rem;
+  padding: 6px 0;
+  color: rgba(250,243,233,0.65);
+}
+.footer-col ul.plain li{ display:flex; gap:8px; }
+
+.footer-bottom{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap: 14px;
+  padding: 32px 0 40px;
+}
+.footer-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family: var(--font-display);
+  font-weight:700;
+  font-size:1.3rem;
+  color: var(--dough);
+}
+.footer-bottom p{
+  font-size: 0.82rem;
+  color: rgba(250,243,233,0.5);
+  margin:0;
+}
+.socials{ display:flex; gap: 14px; }
+.socials a{
+  width: 32px; height:32px;
+  border-radius:50%;
+  border: 1px solid rgba(250,243,233,0.25);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 0.75rem;
+  transition: background .2s ease, border-color .2s ease;
+}
+.socials a:hover{ background: var(--gold); border-color: var(--gold); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px){
+  .main-nav{ display:none; }
+  .split, .split.reverse{ grid-template-columns: 1fr; }
+  .split.reverse .split-text,
+  .split.reverse .split-image{ order:initial; }
+  .baking-grid{ grid-template-columns: 1fr; }
+  .footer-grid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px){
+  .footer-grid{ grid-template-columns: 1fr; }
+  .section{ padding: 64px 0; }
+}
+</style>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Welcome to</p>
+    <h1>Family Bakery</h1>
+    <p class="hero-sub">We're the biggest, best equipped and most advanced bakery in the greater Los Angeles area.</p>
+    <div class="hero-buttons">
+      <a href="#about" class="btn btn-solid">Learn More</a>
+      <a href="#contact" class="btn btn-outline">Contact Us</a>
+    </div>
+  </div>
+  <div class="scroll-cue">↓</div>
+</section>
+
+<section class="section who-we-are" id="about">
+  <div class="wrap split">
+    <div class="split-image">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Fresh bread on tray">
+    </div>
+    <div class="split-text">
+      <p class="kicker">Who we are?</p>
+      <p class="body-text">We have been operating for over 15 years and are members of The Federation of Master Bakers. We work on projects big and small, from small residential orders to full house catering. We are happy with this craft — every day, it makes our lives better.</p>
+      <ul class="check-list">
+        <li><span class="check-icon">✓</span> We care about environment.</li>
+        <li><span class="check-icon">✓</span> We are trusted by hundreds of clients.</li>
+        <li><span class="check-icon">✓</span> Social media loves us!</li>
+        <li><span class="check-icon">✓</span> This list is super easy to create.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section location-section">
+  <div class="wrap split reverse">
+    <div class="split-text">
+      <p class="kicker">Our Location</p>
+      <p class="body-text">We have been operating for over 15 years and are members of The Federation of Master Bakers. We work on projects big and small, from small residential orders to full house catering. We are happy with this craft — every day, it makes our lives better.</p>
+      <p class="body-text">Stop by any day of the week — we bake fresh, twice daily, and we're always happy to see new faces at the counter.</p>
+    </div>
+    <div class="split-image">
+      <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=800&q=80" alt="Bakery interior with fresh bread display">
+    </div>
+  </div>
+</section>
+
+<section class="section baking-section" id="offer">
+  <div class="wrap">
+    <div class="section-heading">
+      <p class="kicker centered">Our Baking</p>
+      <p class="section-lede">Learn more about them. We have worked truly hard to make them perfect for every use.</p>
+    </div>
+    <div class="baking-grid">
+      <article class="baking-card">
+        <img src="https://images.unsplash.com/photo-1549931319-a545749fcd88?w=600&q=80" alt="Superior breads">
+        <h3>Superior Breads</h3>
+        <p>Proin interdum, ante at sollicitudin commodo, tellus quam sagittis libero, at semper mauris velit a velit. Phasellus commodo turpis at lacinia posuere.</p>
+      </article>
+      <article class="baking-card">
+        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600&q=80" alt="Bagels">
+        <h3>Bagels</h3>
+        <p>Proin interdum, ante at sollicitudin commodo, tellus quam sagittis libero, at semper mauris velit a velit. Phasellus commodo turpis at lacinia posuere.</p>
+      </article>
+      <article class="baking-card">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80" alt="Cookies">
+        <h3>Cookies</h3>
+        <p>Proin interdum, ante at sollicitudin commodo, tellus quam sagittis libero, at semper mauris velit a velit. Phasellus commodo turpis at lacinia posuere.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="wrap split">
+    <div class="split-text">
+      <h2>Contact Information</h2>
+      <p class="body-text">I am text block. Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.</p>
+      <p class="body-text small-label">Our contact details:</p>
+      <ul class="contact-list">
+        <li><span class="contact-icon">📍</span> Manchester St 123-78B, Random 713, UK</li>
+        <li><span class="contact-icon">📞</span> +46 123 456 789</li>
+        <li><span class="contact-icon">📠</span> +37 431 456 789</li>
+        <li><span class="contact-icon">✉️</span> hello@sitename.com</li>
+      </ul>
+    </div>
+    <div class="map-placeholder">
+      <iframe
+        src="https://www.google.com/maps?q=Los+Angeles&output=embed"
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h4>About us</h4>
+      <p>I am text block. Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur. I am text block. Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur.</p>
+      <p>We are the champions! We are the most amazing theme of all time, yeah.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Why we are special?</h4>
+      <ul>
+        <li>› Our magical recipe.</li>
+        <li>› We care about environment.</li>
+        <li>› We are trusted by hundreds of clients.</li>
+        <li>› Social media loves us!</li>
+        <li>› This list is super easy to create.</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <ul>
+        <li>› Monday 10AM - 9PM</li>
+        <li>› Tuesday 10AM - 9PM</li>
+        <li>› Wednesday 10AM - 9PM</li>
+        <li>› Thursday 10AM - 10PM</li>
+        <li>› Friday 10AM - 10PM</li>
+        <li>› Weekends 10AM - 11PM</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Details</h4>
+      <ul class="plain">
+        <li>📍 Manchester Road 123-78B, Silicitown 7854MD, Great Country</li>
+        <li>📞 +46 123 456 789</li>
+        <li>✉️ hello@sitename.com</li>
+        <li>🌐 http://www.sitename.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#" class="footer-logo">
+      <span class="logo-icon">🥐</span>
+      <span>Bakery</span>
+    </a>
+    <p>Copyright 2026. All rights reserved.</p>
+    <div class="socials">
+      <a href="#">f</a>
+      <a href="#">G+</a>
+      <a href="#">in</a>
+      <a href="#">t</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

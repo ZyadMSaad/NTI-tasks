@@ -1,0 +1,131 @@
+<?php
+
+// Question 1
+$age = 20;
+if ($age > 18) {
+    echo "Approved, you can login<br>";
+} else {
+    echo "Rejected, age is less than 18<br>";
+}
+
+// Question 2
+function multiply($num1, $num2) {
+    return $num1 * $num2;
+}
+echo multiply(5, 4) . "<br>";
+
+// Question 3
+function sumArray($arr) {
+    return array_sum($arr);
+}
+echo sumArray([1,2,3,4,5]) . "<br>";
+
+// Question 4
+$films = array("Fast", "Predestination", "Persuit", "Prestige");
+$keyword = "avatar";
+if (in_array($keyword, $films)) {
+    echo "yes<br>";
+} else {
+    echo "no<br>";
+}
+
+// Question 5
+function bubbleSort($arr) {
+    $n = count($arr);
+    for ($i = 0; $i < $n - 1; $i++) {
+        for ($j = 0; $j < $n - $i - 1; $j++) {
+            if ($arr[$j] > $arr[$j + 1]) {
+                $temp = $arr[$j];
+                $arr[$j] = $arr[$j + 1];
+                $arr[$j + 1] = $temp;
+            }
+        }
+    }
+    return $arr;
+}
+print_r(bubbleSort([5,4,3,2,1]));
+echo "<br>";
+
+// Question 6
+$tests = array(5,4,9,3,1,7,5,8,6);
+echo max($tests) . "<br>";
+
+// Question 7
+$films = array("avatar","Prestige","avatar","Prestige");
+$keyword = "avatar";
+$count = 0;
+foreach ($films as $film) {
+    if ($film == $keyword) {
+        $count++;
+    }
+}
+echo $count . "<br>";
+
+// Question 8
+function RouteRandomPass($length) {
+    $chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    $password = "";
+    for ($i = 0; $i < $length; $i++) {
+        $password .= $chars[rand(0, strlen($chars) - 1)];
+    }
+    return $password;
+}
+echo RouteRandomPass(8) . "<br>";
+
+// Question 9
+$value = true;
+if (is_bool($value)) {
+    echo "Yes, this is Boolean<br>";
+} else {
+    echo "Not Boolean<br>";
+}
+
+// Question 10
+$tests = array(6,4,9,3,12,8,7);
+sort($tests);
+foreach ($tests as $num) {
+    echo $num . " ";
+}
+echo "<br>";
+
+// Question 11
+$arr1 = array('a','b','c','d');
+$arr2 = array('c','d','e','f');
+$result = array_intersect($arr1, $arr2);
+foreach ($result as $val) {
+    echo $val . " ";
+}
+echo "<br>";
+
+// Question 12
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $price = $_POST["price"];
+    $quantity = $_POST["quantity"];
+
+    if (!is_numeric($price) || !is_numeric($quantity)) {
+        echo "Please enter valid numbers<br>";
+    } elseif ($price < 0 || $quantity < 0) {
+        echo "Negative numbers are not allowed<br>";
+    } else {
+        $total = $price * $quantity;
+
+        if ($total < 1000) {
+            $discount = $total * 0.10;
+        } else {
+            $discount = $total * 0.15;
+        }
+
+        $final = $total - $discount;
+
+        echo "Total before discount: " . $total . "<br>";
+        echo "Discount: " . $discount . "<br>";
+        echo "Total after discount: " . $final . "<br>";
+    }
+}
+?>
+
+<form method="post">
+    <input type="text" name="price" placeholder="Enter price"><br>
+    <input type="text" name="quantity" placeholder="Enter quantity"><br>
+    <button type="submit">Submit</button>
+</form>

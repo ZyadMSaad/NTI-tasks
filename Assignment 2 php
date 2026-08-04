@@ -1,0 +1,182 @@
+<?php
+session_start();
+
+/* =======================
+   تحديد الصفحة الحالية
+======================= */
+$page = isset($_GET['page']) ? $_GET['page'] : "home";
+
+
+/* =======================
+   Array المنتجات
+======================= */
+$products = [
+    "product 1" => ["price" => 620, "img" => "1.jpg", "desc" => "Nice product"],
+    "product 2" => ["price" => 650, "img" => "2.jpg", "desc" => "Nice product"],
+    "product 3" => ["price" => 500, "img" => "3.jpg", "desc" => "Nice product"],
+    "product 4" => ["price" => 900, "img" => "4.jpg", "desc" => "Nice product"],
+    "product 5" => ["price" => 300, "img" => "5.jpg", "desc" => "Nice product"],
+    "product 6" => ["price" => 1000, "img" => "6.jpg", "desc" => "Nice product"],
+];
+
+
+/* =======================
+   تسجيل الخروج (logout)
+======================= */
+if($page == "logout"){
+    session_destroy();
+    header("Location: index.php?page=account");
+}
+
+
+/* =======================
+   معالجة تسجيل الدخول
+======================= */
+$loginError = "";
+if(isset($_POST['login'])){
+
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    if(empty($email) || empty($password)){
+        $loginError = "All fields required!";
+    }
+    elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+        $loginError = "Invalid email!";
+    }
+    else{
+        $_SESSION['user'] = $email;
+        header("Location: index.php?page=products");
+    }
+}
+
+
+/* =======================
+   معالجة التسجيل (register)
+======================= */
+$registerError = "";
+if(isset($_POST['register'])){
+
+    $username = $_POST['username'];
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+    $phone = $_POST['phone'];
+
+    if(empty($username) || empty($email) || empty($password)){
+        $registerError = "All fields required!";
+    }
+    elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+        $registerError = "Invalid email!";
+    }
+    else{
+        $registerError = "Registered Successfully";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ecommerce</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- =======================
+     Navbar
+======================= -->
+<nav class="navbar navbar-dark bg-dark">
+    <a class="navbar-brand" href="index.php?page=home">Home</a>
+    <a class="nav-link text-white" href="index.php?page=products">All Products</a>
+    <a class="nav-link text-white" href="index.php?page=account">Account</a>
+
+    <?php if(isset($_SESSION['user'])){ ?>
+        <a class="nav-link text-danger" href="index.php?page=logout">Logout</a>
+    <?php } ?>
+</nav>
+
+
+<?php
+/* =======================
+   صفحة Home
+======================= */
+if($page == "home"){ ?>
+
+<div class="container text-center mt-5">
+    <h1>Welcome to our store</h1>
+    <img src="cover.jpg" width="60%">
+</div>
+
+<?php } ?>
+
+
+<?php
+/* =======================
+   صفحة Products
+======================= */
+if($page == "products"){ ?>
+
+<div class="container mt-5">
+    <div class="row">
+
+        <?php foreach($products as $product => $values){ ?>
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="images/<?php echo $values['img']; ?>" class="card-img-top">
+                <div class="card-body">
+                    <h5><?php echo $product; ?></h5>
+                    <p><?php echo $values['desc']; ?></p>
+                    <h6><?php echo $values['price']; ?> EGP</h6>
+                </div>
+            </div>
+        </div>
+
+        <?php } ?>
+
+    </div>
+</div>
+
+<?php } ?>
+
+
+<?php
+/* =======================
+   صفحة Account (Login + Register)
+======================= */
+if($page == "account"){ ?>
+
+<div class="container mt-5">
+    <div class="row">
+
+        <!-- Login -->
+        <div class="col-md-6">
+            <h3>Login</h3>
+            <form method="POST">
+                <input name="email" class="form-control mb-2" placeholder="Email">
+                <input type="password" name="password" class="form-control mb-2" placeholder="Password">
+                <button name="login" class="btn btn-primary">Login</button>
+                <p class="text-danger"><?php echo $loginError; ?></p>
+            </form>
+        </div>
+
+        <!-- Register -->
+        <div class="col-md-6">
+            <h3>Register</h3>
+            <form method="POST">
+                <input name="username" class="form-control mb-2" placeholder="Username">
+                <input name="email" class="form-control mb-2" placeholder="Email">
+                <input type="password" name="password" class="form-control mb-2" placeholder="Password">
+                <input name="phone" class="form-control mb-2" placeholder="Phone">
+                <button name="register" class="btn btn-success">Register</button>
+                <p class="text-danger"><?php echo $registerError; ?></p>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<?php } ?>
+
+</body>
+</html>
